@@ -1,0 +1,18 @@
+services:
+  robocon:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      platform: linux/arm64
+    image: robocon2025:jazzy
+    network_mode: host
+    privileged: true
+    devices:
+      - /dev/gpiomem:/dev/gpiomem
+      - /dev/gpiochip0:/dev/gpiochip0
+      - /dev/gpiochip1:/dev/gpiochip1
+      - /dev/ttyACM0:/dev/ttyACM0
+      - /dev/input:/dev/input
+    environment:
+      - ROS_DOMAIN_ID=0
+    command: ["ros2", "launch", "navigation", "robocon_bringup.launch.py"]
